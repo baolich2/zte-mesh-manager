@@ -35,7 +35,7 @@ class AdminActivity : Activity() {
             this.text = tr("Loại Router: $modelLabel · Thay đổi", "Router model: $modelLabel · Change", "路由器型号：$modelLabel · 更改")
             setOnClickListener { showModelPicker() }
         }, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = 12 })
-        root.addView(TextView(this).apply { this.text = tr("Đăng nhập native qua API HTTPS của Router. Không mở WebView quản trị.", "Sign in through the Router HTTPS API. The admin WebView is not opened.", "通过路由器 HTTPS API 登录，不打开管理 WebView。"); setTextColor(muted); textSize = 13f; setPadding(0, 8, 0, 18) })
+        root.addView(TextView(this).apply { this.text = tr("Đăng nhập vào router của bạn.", "Sign in to your router.", "登录您的路由器。"); setTextColor(muted); textSize = 13f; setPadding(0, 8, 0, 18) })
         fun field(hint: String, value: String = ""): EditText = EditText(this).apply {
             this.hint = hint; setText(value); setSingleLine(true); setTextColor(text); setHintTextColor(muted)
             setPadding(14, 10, 14, 10); setBackgroundColor(panel)

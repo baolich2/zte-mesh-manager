@@ -26,6 +26,7 @@ class MainActivity : Activity() {
     private val handler = Handler(Looper.getMainLooper())
     private val io = Executors.newSingleThreadExecutor()
     @Volatile private var busy = false
+    @Volatile private var localNetworkBusy = false
     @Volatile private var authInProgress = false
     @Volatile private var rebootInProgress = false
     @Volatile private var rebootRecoveryActive = false
@@ -359,6 +360,31 @@ class MainActivity : Activity() {
         @JavascriptInterface fun showMessage(message: String) {
             runOnUiThread { Toast.makeText(this@MainActivity, message, Toast.LENGTH_LONG).show() }
         }
+        @JavascriptInterface fun refreshLocalNetwork() {
+            val prefs = getSharedPreferences("zte", MODE_PRIVATE)
+            if (!ZteSession.authenticated || ZteSession.client == null) {
+                runOnUiThread { dashboard.evaluateJavascript("window.renderLocalNetwork && renderLocalNetwork(null)", null) }
+                return
+            }
+            if (localNetworkBusy) return
+            localNetworkBusy = true
+            io.execute {
+                val payload = try {
+                    ZteSession.client?.readLocalNetworkStatus()
+                        ?: JSONObject().put("error", "Chưa có phiên Router")
+                } catch (e: Exception) {
+                    JSONObject().put("error", e.message ?: "Không đọc được Local Network Status")
+                } finally {
+                    localNetworkBusy = false
+                }
+                runOnUiThread {
+                    if (!isFinishing && ::dashboard.isInitialized) {
+                        val encoded = JSONObject.quote(payload.toString())
+                        dashboard.evaluateJavascript("window.renderLocalNetwork && renderLocalNetwork(JSON.parse($encoded))", null)
+                    }
+                }
+            }
+        }
         @JavascriptInterface fun getSnapshot(): String =
             getSharedPreferences("zte", MODE_PRIVATE).getString("snapshot", "") ?: ""
         @JavascriptInterface fun getSnapshotTime(): String =
@@ -467,6 +493,7 @@ class MainActivity : Activity() {
                 clearSnapshot("Đã đăng xuất Router")
                 runOnUiThread {
                     Toast.makeText(this@MainActivity, "Đã đăng xuất Router", Toast.LENGTH_SHORT).show()
+                    if (::dashboard.isInitialized) dashboard.evaluateJavascript("window.renderLocalNetwork && renderLocalNetwork(null)", null)
                     refreshSnapshotUi()
                 }
             }

@@ -1,16 +1,60 @@
-# ZTE Mesh Manager — v0.8.2
+# ZTE Mesh Manager — v0.8.7
 
-Android application for managing supported ZTE Router/Mesh systems through their native HTTPS APIs. The app reads Router, Topology, Access Point and Client information without using the router's administration WebView for the normal dashboard workflow.
+## v0.8.6
+- Completed Vietnamese localization across the Local Network tab and its read-only WLAN/LAN status panels.
+- No API, parser, authentication, session or router-control behavior changed.
+
+
+> **v0.8.5:** Fix the Tools refresh label so it is translated as a complete phrase (`Làm mới ngay` / `Refresh Now` / `立即刷新`) and simplify the Router sign-in helper text in all three languages. No authentication, session, API, parser or router-control behavior is changed.
+
+> **v0.8.4:** Display-only terminology update: wired Backhaul is labeled `LAN Cable` in English, `Cáp LAN` in Vietnamese and `网线` in Simplified Chinese, including the Mesh link label and legend. No API, parser, authentication, session or router-configuration behavior is changed.
+
+Android application for managing supported ZTE Router/Mesh systems through their native HTTPS APIs. The app reads Router, Topology, Access Point, Client and Local Network status without using the router's administration WebView for the normal dashboard workflow.
 
 ## Current release
 
-**v0.8.2 · versionCode 82**
+**v0.8.7 · versionCode 91**
 
-### Changes in v0.8.2
-- HV3601P Dashboard header shows the firmware Work Mode label exactly as supplied, e.g. `Controller(Bridge)`; automatic Vietnamese translation is bypassed for this value.
-- AMOLED Black now uses pure black (`#000000`) for the screen background and major UI surfaces to reduce OLED pixel illumination.
-- F6601P behavior and existing router functions remain unchanged.
-- Source package only; build and verify the APK in Android Studio.
+#### Changes in v0.8.7
+- Fixed the English navigation label for the Local Network tab; it now consistently displays `Local Network` instead of the Vietnamese `Mạng nội bộ`.
+- Kept the Vietnamese label `Mạng nội bộ` and Simplified Chinese label `本地网络` unchanged.
+- Updated README and CHANGELOG to reflect this release.
+- No API, parser, authentication, cookie, token, session, router-control or network-configuration behavior changed.
+- versionCode 91 / versionName `0.8.7`.
+- Source package only; APK compilation and physical-router verification are not confirmed.
+
+#### Changes in v0.8.5
+- Tools action label is localized as `Làm mới ngay` (Vietnamese), `Refresh Now` (English) and `立即刷新` (Simplified Chinese).
+- Router sign-in helper text is localized as `Đăng nhập vào router của bạn.`, `Sign in to your router.` and `登录您的路由器。`.
+- Remove the previous implementation-specific HTTPS API / Admin WebView explanation from the sign-in screen.
+- No authentication, session, API, parser, Dashboard, Topology, Clients, Local Network or reboot behavior is changed.
+- versionCode 89 / versionName `0.8.5`.
+- Source package only; APK compilation and physical-router verification are not confirmed.
+
+#### Changes in v0.8.4
+- Replace the user-visible wired Backhaul abbreviation `ETH` with the localized label: `Cáp LAN` (Vietnamese), `LAN Cable` (English) and `网线` (Simplified Chinese).
+- Apply the label consistently to the Mesh node connection tag and Mesh legend; existing All AP and Node detail labels continue using the same localized terminology.
+- Keep `eth` identifiers and detection logic unchanged; only visible text is changed. No API endpoints, parsing, authentication, cookies, tokens, sessions, topology relationships or router settings are modified.
+- versionCode 88 / versionName `0.8.4`.
+- Source package only; APK compilation and on-device verification must be performed in Android Studio.
+
+#### Changes in v0.8.3 Stable
+- Promoted the tested v0.8.3 beta line to Stable without changing the existing router authentication/session, Dashboard, Topology, Clients, All AP or Reboot implementations.
+- Keep separate read-only Local Network API/parser paths for **HV3601P V9.3 FPT** and **F6601P VT9.3.10P2N7**. The two router profiles are not treated as interchangeable.
+- Local Network Status includes WLAN Status, LAN status/information, WLAN Client Status and LAN Client Status, using the captured API endpoints for each supported profile.
+- Keep the four Local Network Status panels collapsible and closed by default.
+- Remove the internal `(Native API)` label and explanatory implementation paragraph from Tools in all three languages; retain the concise localized `Router Connection` heading.
+- Remove the internal Node-popup data-source/debug note from the connected-device count.
+- Complete English and Simplified Chinese translations for the affected Local Network placeholders/status messages and wired Backhaul label (`LAN Cable` in English).
+- WLAN and LAN configuration pages remain informational placeholders. No SSID, Wi-Fi radio, LAN, WAN, VLAN, Routing or PON configuration write/apply actions are included.
+- Supported profiles remain limited to HV3601P V9.3 FPT (`V9.0.10P1_VN2` family) and F6601P (`VT9.3.10P2N7`). This does not imply compatibility with all ZTE models or firmware.
+- Source package prepared. APK compilation and final on-device Stable verification have not been performed in this environment.
+
+## Changes in v0.8.3-beta1
+- Fix the Clients tree vertical connector so it ends at the final Client's horizontal branch; remove the short dashed tail below the last Client.
+- Preserve AP grouping, Client ordering, row spacing, horizontal branches, filters and all existing Client data behavior.
+- CSS-only presentation change; no API, parsing, authentication, cookie, token or session changes.
+- Source package only; APK compilation and on-device visual verification are not confirmed.
 
 ### Changes in v0.7.9.5-beta
 - Fix Topology animated-arrow flicker at the upper-left corner: newly created SVG arrow polygons start hidden and are shown only after a valid position/rotation transform has been calculated.

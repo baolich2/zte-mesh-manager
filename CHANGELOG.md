@@ -1,4 +1,67 @@
+## v0.8.7
+- Fixed the English navigation label for the Local Network tab; it now displays `Local Network` instead of the Vietnamese `Mạng nội bộ`.
+- Preserved the Vietnamese (`Mạng nội bộ`) and Simplified Chinese (`本地网络`) labels.
+- No API, parser, authentication, session, router-control or network-configuration behavior changed.
+- Updated README and CHANGELOG for v0.8.7.
+- versionCode 91 / versionName `0.8.7`.
+- Source package only; APK compilation and on-device verification are not confirmed.
+
+## v0.8.6
+- Completed Vietnamese localization across the Local Network tab and read-only status panels, including WLAN/LAN status headings, client status labels, refresh/update text, connection states and network statistics labels.
+- Localized the Local Network tab name as `Mạng nội bộ` in Vietnamese while retaining standard WLAN/LAN technical terms where appropriate.
+- Kept the existing English and Simplified Chinese Local Network wording, router-specific APIs/parsers, read-only behavior and all Login/Session logic unchanged.
+- No WLAN/LAN configuration writes or new router-control functions added.
+- versionCode 90 / versionName `0.8.6`.
+- Source package only; APK compilation and physical-router verification are not confirmed.
+
+## v0.8.5
+- Fix the Tools refresh action localization by using a complete, unique source phrase: `Làm mới ngay` (Vietnamese), `Refresh Now` (English) and `立即刷新` (Simplified Chinese). This prevents partial translation such as `Refresh ngay`.
+- Replace the Router sign-in helper text with `Đăng nhập vào router của bạn.` / `Sign in to your router.` / `登录您的路由器。` in the three supported languages.
+- Remove the previous explanation about the HTTPS API and Admin WebView from the sign-in screen.
+- No authentication, cookie, token, session, API, parser, router control or other app behavior is changed.
+- versionCode 89 / versionName `0.8.5`.
+- Source package only; APK compilation and physical-router verification are not confirmed.
+
+## v0.8.4
+- Replace the user-visible wired Backhaul abbreviation `ETH` with the localized label: `Cáp LAN` (Vietnamese), `LAN Cable` (English) and `网线` (Simplified Chinese).
+- Apply the wording consistently to the Mesh node connection tag and Mesh legend. All AP and Node detail wired-connection labels continue using the same localized terminology.
+- Keep internal `eth` matching, CSS class names, API values and all router detection/parsing logic unchanged; this is a display-only update.
+- No changes to Login, Session, Dashboard data, Topology parsing, Clients, Local Network APIs or Reboot behavior.
+- versionCode 88 / versionName `0.8.4`.
+- Source package only; Android APK compilation and physical-router verification are not confirmed in this environment.
+
+## v0.8.3 Stable
+- Promote the v0.8.3 beta line to Stable for the currently implemented Mesh-management/monitoring scope (versionCode 87 / versionName `0.8.3`).
+- Preserve separate read-only Local Network API paths for HV3601P V9.3 FPT and F6601P VT9.3.10P2N7; do not share router-specific endpoint/parser assumptions.
+- Retain WLAN Status, LAN Status/Information, WLAN Client Status and LAN Client Status with collapsible sections closed by default.
+- Remove `(Native API)` from the Tools connection heading and remove the explanatory implementation paragraph in Vietnamese, English and Simplified Chinese.
+- Remove the internal Node-popup data-source/debug note; show only the connected-device count.
+- Complete translations for the affected English/Simplified Chinese Local Network strings and the wired Backhaul label.
+- No WLAN/LAN configuration writes, SSID changes, Wi-Fi on/off controls, WAN/PON configuration or other deep configuration actions are added.
+- README and CHANGELOG synchronized for the Stable release. Source package only; APK compilation and final device verification are not confirmed.
+
+## v0.8.3-beta4
+- Added read-only F6601P Local Network Status API support using captured Viettel Web UI GET endpoints: WLAN Status, LAN Information, WLAN Client Status and LAN Client Status.
+- Kept F6601P configuration pages/actions out of scope; no WLAN/LAN/WAN/PON settings are written.
+- Changed Local Network Status sections to collapsible panels, collapsed by default.
+
 # Changelog
+
+## v0.8.3-beta3
+- Rebuilt from the v0.8.3-beta1 source baseline.
+- Add dedicated Local Network tab and Status view.
+- Integrate WLAN Status, LAN Status, WLAN Client Status and LAN Client Status APIs captured from HV3601P V9.3 FPT only.
+- Gate API calls by selected router profile in both MainActivity and ZteApiClient; F6601P displays an unsupported notice and does not call these endpoints.
+- WLAN and LAN configuration remain placeholders for later research.
+- versionCode 85 / versionName `0.8.3-beta3`.
+- Source package only; APK compilation and physical-router verification are not confirmed.
+
+## v0.8.3-beta1
+- Fix the Clients tree connector: the vertical dashed trunk now ends at the horizontal branch of the final Client instead of continuing below it.
+- Keep the existing AP grouping, Client ordering, row spacing, horizontal branches, filters and Client data rendering unchanged.
+- CSS-only presentation change; no API, parsing, authentication, cookie, token or session changes.
+- versionCode 83 / versionName `0.8.3-beta1`.
+- Source package only; APK compilation and on-device visual verification are not confirmed.
 
 ## v0.8.2
 - HV3601P Dashboard header displays the exact Work Mode label from Router Information, e.g. `Controller(Bridge)`, without translating it.

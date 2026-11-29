@@ -1023,4 +1023,301 @@ nwIDAQAB
 
     private fun sha256(value: String): String = MessageDigest.getInstance("SHA-256")
         .digest(value.toByteArray(Charsets.UTF_8)).joinToString("") { "%02x".format(it) }
+
+    /** Read-only Local Network > Status APIs. Capture verified on HV3601P V9.3 FPT only. */
+    fun readLocalNetworkStatus(): JSONObject {
+        if (modelKey == RouterDefaults.F6601P) return readF6601pLocalNetworkStatus()
+        if (modelKey != RouterDefaults.HV3601P) {
+            return JSONObject().put(
+                "error",
+                "Local Network Status hiện chỉ hỗ trợ HV3601P V9.3 FPT. F6601P chưa được tích hợp."
+            )
+        }
+        val result = JSONObject()
+        val errors = JSONObject()
+        val wlanAccessPoints = mutableListOf<Map<String, String>>()
+        val wlanDrivers = mutableListOf<Map<String, String>>()
+        val wlanBands = mutableMapOf<String, String>()
+
+        // Match the Web UI navigation sequence: initialize Local Network > Status first.
+        try {
+            getText("/?_type=menuView&_tag=localNetStatus&Menu3Location=0&_=${System.currentTimeMillis()}")
+        } catch (e: Exception) {
+            errors.put("page", e.message ?: "Không mở được Local Network Status")
+        }
+
+        try {
+            val xml = getXml("/?_type=menuData&_tag=wlan_status_lua.lua&_=${System.currentTimeMillis()}")
+            wlanAccessPoints.addAll(parseZteInstances(xml, "OBJ_WLANAP_ID"))
+            wlanDrivers.addAll(parseZteInstances(xml, "OBJ_WLANCONFIGDRV_ID"))
+            for (row in parseZteInstances(xml, "OBJ_WLANSETTING_ID")) {
+                val id = firstValue(row, "_InstID")
+                val band = firstValue(row, "Band")
+                if (id.isNotBlank() && band.isNotBlank()) wlanBands[id] = band
+            }
+            val driverById = wlanDrivers.associateBy { firstValue(it, "_InstID") }
+            val wlan = JSONArray()
+            for (row in wlanAccessPoints) {
+                val id = firstValue(row, "_InstID")
+                val driver = driverById[id].orEmpty()
+                val wlanViewName = firstValue(row, "WLANViewName")
+                val alias = firstValue(row, "Alias")
+                val item = JSONObject()
+                    .put("id", id)
+                    .put("alias", alias)
+                    .put("ssid", firstValue(row, "ESSID").ifBlank { alias })
+                    .put("enabled", firstValue(row, "Enable") == "1")
+                    .put("band", wlanBands[wlanViewName].orEmpty())
+                    .put("bssid", firstValue(driver, "Bssid"))
+                    .put("radioOn", firstValue(driver, "RealRF") == "1")
+                    .put("channel", firstValue(driver, "ChannelInUsed").let { if (it == "0") "N/A" else it })
+                    .put("encryption", localEncryptionLabel(row))
+                    .put("packetsReceived", firstValue(driver, "TotalPacketsReceived"))
+                    .put("packetsSent", firstValue(driver, "TotalPacketsSent"))
+                    .put("bytesReceived", firstValue(driver, "TotalBytesReceived"))
+                    .put("bytesSent", firstValue(driver, "TotalBytesSent"))
+                wlan.put(item)
+            }
+            result.put("wlan", wlan)
+        } catch (e: Exception) {
+            errors.put("wlan", e.message ?: "Không đọc được WLAN Status")
+            result.put("wlan", JSONArray())
+        }
+
+        try {
+            val xml = getXml("/?_type=menuData&_tag=eth_lanstatus_lua.lua&_=${System.currentTimeMillis()}")
+            val ports = parseZteInstances(xml, "OBJ_ETH_ID")
+            val addresses = parseZteInstances(xml, "OBJ_WANLAN_ID").associateBy { firstValue(it, "_InstID") }
+            val lan = JSONArray()
+            for (row in ports) {
+                val address = addresses[firstValue(row, "_InstID")].orEmpty()
+                val status = firstValue(row, "Status")
+                lan.put(JSONObject()
+                    .put("name", firstValue(row, "AliasName"))
+                    .put("status", if (status.equals("Up", true)) "Up" else "No Link")
+                    .put("linkSpeed", firstValue(row, "LinkSpeed"))
+                    .put("duplex", firstValue(row, "LinkDuplex"))
+                    .put("mac", firstValue(row, "MACAddress"))
+                    .put("ip", firstValue(address, "IPAddress"))
+                    .put("ipv6", firstValue(address, "IPv6Addr"))
+                    .put("bytesReceived", firstValue(row, "BytesReceived"))
+                    .put("bytesSent", firstValue(row, "BytesSent")))
+            }
+            result.put("lanPorts", lan)
+        } catch (e: Exception) {
+            errors.put("lanPorts", e.message ?: "Không đọc được LAN Status")
+            result.put("lanPorts", JSONArray())
+        }
+
+        try {
+            val xml = getXml("/?_type=menuData&_tag=accessdev_ssiddev_lua.lua&_=${System.currentTimeMillis()}")
+            val rows = parseZteInstances(xml, "OBJ_ACCESSDEV_ID")
+            val clients = JSONArray()
+            for (row in rows) {
+                val alias = firstValue(row, "AliasName")
+                val ssidInfo = wlanAccessPoints.firstOrNull { firstValue(it, "Alias") == alias }
+                val band = ssidInfo?.let { wlanBands[firstValue(it, "WLANViewName")].orEmpty() }.orEmpty()
+                clients.put(JSONObject()
+                    .put("name", firstValue(row, "HostName").ifBlank { "Thiết bị không tên" })
+                    .put("ip", firstValue(row, "IPAddress"))
+                    .put("ipv6", firstValue(row, "IPV6Address"))
+                    .put("mac", firstValue(row, "MACAddress"))
+                    .put("ssidAlias", alias)
+                    .put("ssid", ssidInfo?.let { firstValue(it, "ESSID") }.orEmpty())
+                    .put("band", band))
+            }
+            result.put("wlanClients", clients)
+        } catch (e: Exception) {
+            errors.put("wlanClients", e.message ?: "Không đọc được WLAN Client Status")
+            result.put("wlanClients", JSONArray())
+        }
+
+        try {
+            val xml = getXml("/?_type=menuData&_tag=accessdev_landevs_lua.lua&_=${System.currentTimeMillis()}")
+            val rows = parseZteInstances(xml, "OBJ_ACCESSDEV_ID")
+            val clients = JSONArray()
+            for (row in rows) {
+                clients.put(JSONObject()
+                    .put("name", firstValue(row, "HostName").ifBlank { "Thiết bị không tên" })
+                    .put("ip", firstValue(row, "IPAddress"))
+                    .put("ipv6", firstValue(row, "IPV6Address"))
+                    .put("mac", firstValue(row, "MACAddress"))
+                    .put("port", firstValue(row, "AliasName")))
+            }
+            result.put("lanClients", clients)
+        } catch (e: Exception) {
+            errors.put("lanClients", e.message ?: "Không đọc được LAN Client Status")
+            result.put("lanClients", JSONArray())
+        }
+
+        result.put("errors", errors)
+            .put("timestamp", System.currentTimeMillis())
+            .put("success", errors.length() < 4)
+        return result
+    }
+
+
+    /** Read-only Local Network > Status APIs captured from Viettel F6601P Web UI.
+     * This deliberately uses GET endpoints only; no configuration or apply actions are called.
+     */
+    private fun readF6601pLocalNetworkStatus(): JSONObject {
+        val result = JSONObject()
+        val errors = JSONObject()
+        val wlanRows = mutableListOf<Map<String, String>>()
+        val driverRows = mutableListOf<Map<String, String>>()
+        val bandByView = mutableMapOf<String, String>()
+
+        try {
+            getText("/?_type=menuView&_tag=localNetStatus&Menu3Location=0&_=${System.currentTimeMillis()}")
+        } catch (e: Exception) {
+            errors.put("page", e.message ?: "Không mở được Local Network Status")
+        }
+
+        try {
+            val xml = getXml("/?_type=menuData&_tag=wlan_wlanstatus_lua.lua&_=${System.currentTimeMillis()}")
+            wlanRows.addAll(parseZteInstances(xml, "OBJ_WLANAP_ID"))
+            driverRows.addAll(parseZteInstances(xml, "OBJ_WLANCONFIGDRV_ID"))
+            for (row in parseZteInstances(xml, "OBJ_WLANSETTING_ID")) {
+                val id = firstValue(row, "_InstID")
+                val band = firstValue(row, "Band")
+                if (id.isNotBlank()) bandByView[id] = band
+            }
+            val driverById = driverRows.associateBy { firstValue(it, "WLANViewName") }
+            val wlan = JSONArray()
+            for (row in wlanRows) {
+                val view = firstValue(row, "WLANViewName")
+                val driver = driverById[view].orEmpty()
+                val encryption = localEncryptionLabel(row)
+                wlan.put(JSONObject()
+                    .put("id", firstValue(row, "_InstID"))
+                    .put("alias", firstValue(row, "Alias"))
+                    .put("ssid", firstValue(row, "ESSID").ifBlank { firstValue(row, "Alias") })
+                    .put("enabled", firstValue(row, "Enable") == "1")
+                    .put("band", bandByView[view].orEmpty())
+                    .put("bssid", firstValue(driver, "Bssid"))
+                    .put("radioOn", firstValue(driver, "RealRF") == "1")
+                    .put("channel", firstValue(driver, "ChannelInUsed").let { if (it.isBlank() || it == "0") "N/A" else it })
+                    .put("encryption", encryption)
+                    .put("packetsReceived", firstValue(driver, "TotalPacketsReceived"))
+                    .put("packetsSent", firstValue(driver, "TotalPacketsSent"))
+                    .put("bytesReceived", firstValue(driver, "TotalBytesReceived"))
+                    .put("bytesSent", firstValue(driver, "TotalBytesSent")))
+            }
+            result.put("wlan", wlan)
+        } catch (e: Exception) {
+            errors.put("wlan", e.message ?: "Không đọc được WLAN Status")
+            result.put("wlan", JSONArray())
+        }
+
+        // F6601P LAN Information uses the legacy PON_PORT_BASIC_STATUS object.
+        try {
+            val xml = getXml("/?_type=menuData&_tag=status_lan_info_lua.lua&_=${System.currentTimeMillis()}")
+            val rows = parseZteInstances(xml, "OBJ_PON_PORT_BASIC_STATUS_ID")
+            val ports = JSONArray()
+            rows.forEachIndexed { index, row ->
+                val rawStatus = firstValue(row, "Status")
+                val speed = firstValue(row, "Speed")
+                val duplex = firstValue(row, "Duplex")
+                val up = rawStatus == "0"
+                val status = when (rawStatus) { "0" -> "Up"; "1" -> "No Link"; "2" -> "Error"; "3" -> "Disabled"; else -> "Unknown" }
+                ports.put(JSONObject()
+                    .put("name", "LAN${index + 1}")
+                    .put("status", status)
+                    .put("linkSpeed", if (up) speed else "")
+                    .put("duplex", if (up) "$duplex Duplex" else "")
+                    .put("bytesReceived", firstValue(row, "InBytes"))
+                    .put("bytesSent", firstValue(row, "OutBytes"))
+                    .put("packetsReceived", firstValue(row, "InPkts"))
+                    .put("packetsSent", firstValue(row, "OutPkts"))
+                    .put("errorsReceived", firstValue(row, "InError"))
+                    .put("errorsSent", firstValue(row, "OutError")))
+            }
+            result.put("lanPorts", ports)
+        } catch (e: Exception) {
+            errors.put("lanPorts", e.message ?: "Không đọc được LAN Information")
+            result.put("lanPorts", JSONArray())
+        }
+
+        try {
+            val xml = getXml("/?_type=menuData&_tag=wlan_client_stat_lua.lua&_=${System.currentTimeMillis()}")
+            val rows = parseZteInstances(xml, "OBJ_WLAN_AD_ID")
+            val apById = wlanRows.associateBy { firstValue(it, "_InstID") }
+            val clients = JSONArray()
+            rows.forEach { row ->
+                val alias = firstValue(row, "AliasName")
+                val ap = apById.values.firstOrNull { firstValue(it, "Alias") == alias }
+                clients.put(JSONObject()
+                    .put("name", firstValue(row, "HostName").ifBlank { "Thiết bị không tên" })
+                    .put("ip", firstValue(row, "IPAddress"))
+                    .put("ipv6", firstValue(row, "IPV6Address"))
+                    .put("mac", firstValue(row, "MACAddress"))
+                    .put("ssidAlias", alias)
+                    .put("ssid", firstValue(ap.orEmpty(), "ESSID"))
+                    .put("band", bandByView[firstValue(ap.orEmpty(), "WLANViewName")].orEmpty()))
+            }
+            result.put("wlanClients", clients)
+        } catch (e: Exception) {
+            errors.put("wlanClients", e.message ?: "Không đọc được WLAN Client Status")
+            result.put("wlanClients", JSONArray())
+        }
+
+        try {
+            val xml = getXml("/?_type=menuData&_tag=accessdev_landevs_lua.lua&_=${System.currentTimeMillis()}")
+            val rows = parseZteInstances(xml, "OBJ_ACCESSDEV_ID")
+            val clients = JSONArray()
+            rows.forEach { row ->
+                clients.put(JSONObject()
+                    .put("name", firstValue(row, "HostName").ifBlank { "Thiết bị không tên" })
+                    .put("ip", firstValue(row, "IPAddress"))
+                    .put("ipv6", firstValue(row, "IPV6Address"))
+                    .put("mac", firstValue(row, "MACAddress"))
+                    .put("port", firstValue(row, "AliasName")))
+            }
+            result.put("lanClients", clients)
+        } catch (e: Exception) {
+            errors.put("lanClients", e.message ?: "Không đọc được LAN Client Status")
+            result.put("lanClients", JSONArray())
+        }
+
+        result.put("errors", errors)
+            .put("timestamp", System.currentTimeMillis())
+            .put("success", errors.length() < 4)
+            .put("model", "F6601P")
+            .put("readOnly", true)
+        return result
+    }
+
+    private fun localEncryptionLabel(row: Map<String, String>): String {
+        val beacon = firstValue(row, "BeaconType")
+        val auth = firstValue(row, "11iAuthMode", "WPAAuthMode", "WEPAuthMode", "WPA3AuthMode")
+        val encryption = firstValue(row, "11iEncryptType", "WPAEncryptType", "WPA3EncryptType")
+        val security = when (beacon) {
+            "None" -> "No Security"
+            "Basic" -> "WEP"
+            "WPA" -> "WPA"
+            "11i" -> "WPA2"
+            "WPAand11i" -> "WPA/WPA2"
+            "WPA3" -> "WPA3"
+            "11iandWPA3" -> "WPA2-PSK/WPA3-SAE"
+            else -> beacon.ifBlank { "Unknown" }
+        }
+        if (security == "No Security" || security == "Unknown") return security
+        val authLabel = when (auth) {
+            "PSKAuthentication" -> "PSK"
+            "EAPAuthentication" -> "EAP"
+            "SAEAuthentication" -> "SAE"
+            "OWEAuthentication" -> "OWE"
+            "OpenSystem" -> "OpenSystem"
+            "SharedAuthentication" -> "ShareKey"
+            else -> ""
+        }
+        val encryptionLabel = when (encryption) {
+            "AESEncryption" -> "AES"
+            "TKIPEncryption" -> "TKIP"
+            "TKIPandAESEncryption" -> "TKIP/AES"
+            else -> ""
+        }
+        return listOf(security, authLabel, encryptionLabel).filter { it.isNotBlank() }.joinToString("-")
+    }
+
 }
