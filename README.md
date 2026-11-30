@@ -1,3 +1,5 @@
+# ZTE Mesh Manager
+
 ### Dashboard & Clients
 <img width="1450" height="1664" alt="zte-mesh-manager-dashboard-clients-1" src="https://github.com/user-attachments/assets/f5c39123-26af-4288-90c0-4bf9bcdc74bd" />
 ### Topology & Node Information
@@ -6,8 +8,6 @@
 <img width="1450" height="1664" alt="zte-mesh-manager-local-network-status-lan" src="https://github.com/user-attachments/assets/8f799580-0eee-4e9b-b970-ceab79999710" />
 ### Tools & Router Information
 <img width="1450" height="1664" alt="zte-mesh-manager-tools-router-information" src="https://github.com/user-attachments/assets/802358e5-1527-44e5-b519-07c29ff46122" />
-
-# ZTE Mesh Manager — v0.8.7
 
 ## v0.8.6
 - Completed Vietnamese localization across the Local Network tab and its read-only WLAN/LAN status panels.
