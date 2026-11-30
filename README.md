@@ -16,10 +16,12 @@
 
 | Selected profile | Firmware/API profile | Default HTTPS address |
 |---|---|---|
-| HV3601P v9.3 | FPT · `V9.0.10P1_VN2` family | `https://192.168.1.11/` |
+| HV3601P v9.3 | `V9.0.10P1_VN2` | `https://192.168.1.11/` |
 | F6601P | `VT9.3.10P2N7` | `https://192.168.1.1/` |
 
-Support is confirmed for these tested profiles, not every firmware revision carrying the same model name. When changing Router model, the app changes the address only when the saved address matches the previous model's default; a user-customized address is retained.
+Support has been verified only for the tested router and firmware profiles listed above. Compatibility with other firmware revisions of the same router model is not guaranteed.
+The default IP address shown is for reference only. It may vary depending on your network configuration and can be changed to match your router's actual IP address.
+When changing Router models, the app automatically updates the address only if the saved address matches the previous model's default IP. Any user-customized address is retained.
 
 ## Features
 
