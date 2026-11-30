@@ -1,4 +1,4 @@
-# ZTE Mesh Manager
+# ZTE Mesh Manager for Android
 
 ### Dashboard & Clients
 <img width="1450" height="1664" alt="zte-mesh-manager-dashboard-clients-1" src="https://github.com/user-attachments/assets/f5c39123-26af-4288-90c0-4bf9bcdc74bd" />
