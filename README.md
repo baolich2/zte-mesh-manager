@@ -21,17 +21,17 @@
 
 Support is confirmed for these tested profiles, not every firmware revision carrying the same model name. When changing Router model, the app changes the address only when the saved address matches the previous model's default; a user-customized address is retained.
 
-## Main features
+## Features
 
-- Native HTTPS login and session handling for each supported Router profile.
 - Dashboard summary for Controller, Agents, Access Points and Clients.
-- Topology diagram with Controller/Agent hierarchy, backhaul type, Link Speed, RSSI where supplied, client counts and animated directional arrows.
-- Node detail popup with AP information and Client details read from that Node's detail response.
-- Clients view with AP-parent/client-child tree and device search/filter.
-- Router Information in Tools: model, serial, hardware/software/boot versions, manufacturer, CPU, memory and uptime where supplied by firmware.\n- Tools includes a confirmed Reboot Router action for both tested firmware profiles; Factory Reset is intentionally not included.
-- Vietnamese, English and Simplified Chinese interface; technical terms such as Dashboard, Topology, Mesh, Agent, Node, Backhaul and Link Speed are retained where appropriate.
+- Topology diagram showing Controller/Agent hierarchy, backhaul type, Link Speed, RSSI where available, client counts and animated directional arrows.
+- Node detail popup with Access Point information and connected Client details.
+- Clients view with an AP-parent/client-child tree and device search/filter.
+- Router Information: model, serial number, hardware/software/boot versions, manufacturer, CPU, memory and uptime where available.
+- Tools includes a confirmed Reboot Router action for both tested firmware profiles. Factory Reset is intentionally not included.
+- Vietnamese, English and Simplified Chinese interface. Technical terms such as Dashboard, Topology, Mesh, Agent, Node, Backhaul and Link Speed are retained where appropriate.
 - Light, Dark and AMOLED themes.
-- Configurable automatic refresh (new installations default to 180 seconds; supported saved preferences are retained).
+- Configurable automatic refresh. New installations default to 180 seconds, while supported saved preferences are retained.
 
 ## Build with Android Studio
 
@@ -43,7 +43,8 @@ Support is confirmed for these tested profiles, not every firmware revision carr
 
 Build configuration: Android Gradle Plugin `8.7.3`, Kotlin `2.0.21`, compile SDK `35`, Java/JVM target `17`. The source package does not include `gradle-wrapper.jar`; Android Studio must have a compatible Gradle installation/configuration.
 
-##Disclaimer
+## Disclaimer
+
 This is an independent community project and is not affiliated with, endorsed by, or sponsored by ZTE Corporation.
 
 ## Repository
