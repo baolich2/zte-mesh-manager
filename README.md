@@ -1,3 +1,10 @@
+<img width="576" height="1280" alt="20261129_144132" src="https://github.com/user-attachments/assets/7dded639-9f50-4ca1-b7bc-9797aca3d046" />
+<img width="576" height="1280" alt="20261129_144134" src="https://github.com/user-attachments/assets/03c22817-6bfa-46c8-9bd6-77c64dbadcd2" />
+<img width="576" height="1280" alt="20261129_144135" src="https://github.com/user-attachments/assets/1c2ea172-ef76-4e81-845f-be99c19ecec8" />
+<img width="576" height="1280" alt="20261129_144137" src="https://github.com/user-attachments/assets/f8f2996d-eec4-490a-930d-7dc992618d81" />
+<img width="576" height="1280" alt="20261129_144138" src="https://github.com/user-attachments/assets/b482ea65-7307-4f69-80ef-607cffed5146" />
+<img width="576" height="1280" alt="20261129_144140" src="https://github.com/user-attachments/assets/91ac2426-4746-4b33-8bb2-4b562dc36a9e" />
+<img width="1080" height="2340" alt="IMG_20261201_004412" src="https://github.com/user-attachments/assets/8dff9732-00d1-4a38-9c39-5006d606c687" />
 # ZTE Mesh Manager — v0.8.7
 
 ## v0.8.6
