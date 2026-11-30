@@ -14,7 +14,7 @@
 
 ## Supported Router profiles
 
-| Selected profile | Firmware/API profile | Default HTTPS address |
+| Selected profile | Firmware | Default HTTPS address |
 |---|---|---|
 | HV3601P v9.3 | `V9.0.10P1_VN2` | `https://192.168.1.11/` |
 | F6601P | `VT9.3.10P2N7` | `https://192.168.1.1/` |
