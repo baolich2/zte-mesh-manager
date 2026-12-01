@@ -49,6 +49,12 @@ Build configuration: Android Gradle Plugin `8.7.3`, Kotlin `2.0.21`, compile SDK
 
 This is an independent community project and is not affiliated with, endorsed by, or sponsored by ZTE Corporation.
 
+## License
+
+This project is licensed under the PolyForm Noncommercial License 1.0.0.
+You may use, modify and distribute this software for noncommercial purposes, subject to the license terms. Commercial use requires separate permission from the copyright holder.
+See the [LICENSE](LICENSE) file for the full license terms.
+
 ## Repository
 
 https://github.com/baolich2/zte-mesh-manager
