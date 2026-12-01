@@ -33,7 +33,7 @@ When changing Router models, the app automatically updates the address only if t
 - Tools includes a confirmed Reboot Router action for both tested firmware profiles. Factory Reset is intentionally not included.
 - Vietnamese, English and Simplified Chinese interface. Technical terms such as Dashboard, Topology, Mesh, Agent, Node, Backhaul and Link Speed are retained where appropriate.
 - Light, Dark and AMOLED themes.
-- Configurable automatic refresh. New installations default to 180 seconds, while supported saved preferences are retained.
+- Configurable automatic refresh. New installations default to 240 seconds, while supported saved preferences are retained.
 
 ## Build with Android Studio
 
