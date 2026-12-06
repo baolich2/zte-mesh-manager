@@ -1,5 +1,5 @@
 # ZTE Mesh Manager for Android
-- APK Release: v0.9.7
+- APK Release: v0.9.8 beta 5
 - Latest Published Source Code: v0.8.8
 
 ### Dashboard & Clients
@@ -22,11 +22,12 @@
 | F6601P | `VT9.3.10P2N7` | `https://192.168.1.1/` |
 | F6600P | `FPT` | `https://192.168.1.1/` |
 | H196A | `Brazil` | `https://192.168.1.1/` |
+| F6201B | `VP9.3.10P6N3` | `https://192.168.1.1/` |
 
 ## Default Account Names
 
 - H196A: multipro
-- HV3601P V9.3, F6601P and F6600P: admin
+- HV3601P V9.3, F6601P, F6201B and F6600P: admin
 
 These are prefilled defaults only; users can edit the username field.
 
@@ -51,7 +52,7 @@ The default IP address shown is for reference only. It may vary depending on you
 
 Factory Reset is intentionally not included to prevent accidental loss of ISP provisioning and network configuration.
 
-Some features are router- and firmware-specific. F6600P support is still under testing.
+Some features are specific to certain router models and firmware versions. Support for the F6600P and F6201B is currently experimental.
 
 ## Build with Android Studio
 
