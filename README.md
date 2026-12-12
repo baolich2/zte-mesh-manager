@@ -68,6 +68,12 @@ Build configuration: Android Gradle Plugin `8.7.3`, Kotlin `2.0.21`, compile SDK
 
 This is an independent community project and is not affiliated with, endorsed by, or sponsored by ZTE Corporation.
 
+## Credits
+
+Developed with reference to [zte_tracker](https://github.com/juacas/zte_tracker) by [juacas](https://github.com/juacas), and [zte-tracker-bot](https://github.com/ppptran/zte-tracker-bot) by [ppptran](https://github.com/ppptran).
+
+Special thanks to both authors for sharing their work and contributions.
+
 ## License
 
 This project is licensed under the PolyForm Noncommercial License 1.0.0.
