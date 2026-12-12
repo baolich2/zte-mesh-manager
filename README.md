@@ -3,20 +3,36 @@
 - Latest Published Source Code: v0.8.8
 
 ### Dashboard & Clients
-<img width="1600" height="1250" alt="ZTE-Mesh-Manager-GitHub-Showcase" src="https://github.com/user-attachments/assets/f8119014-18c2-4ec7-aa3d-0d1db4453f9b" />
-
+<p align="center">
+<img width="48%" alt="IMG_20261212_213806" src="https://github.com/user-attachments/assets/a86276cf-2a9f-423c-a728-eb7003e5eedc" />
+<img width="48%" alt="IMG_20261212_213907" src="https://github.com/user-attachments/assets/2c6b1457-b2b9-41c6-9c60-8a7c0938f5a2" />
+</p>
 
 ### Topology & Node Information
-<img width="1600" height="1250" alt="ZTE-Mesh-Manager-Topology-Showcase" src="https://github.com/user-attachments/assets/47f09746-1c0b-441a-82c8-0fda6b72fd67" />
-
+<p align="center">
+<img width="48%"
+alt="Screenshot_2026-12-12-21-36-37-045_com ztemeshmanager app" src="https://github.com/user-attachments/assets/ff8367cc-2a70-4eb4-b907-c3ce7d91688b" />
+<img width="48%"
+alt="IMG_20261212_213833" src="https://github.com/user-attachments/assets/5e8c5c3c-63f9-4067-bc95-3553b5aa2e94" />
+</p>
 
 ### Local Network
-<img width="1600" height="1250" alt="ZTE-Mesh-Manager-Local-Network-Showcase(2)" src="https://github.com/user-attachments/assets/bb9f57cc-667b-49b1-9549-cdeb2dc2e097" />
-
+<p align="center">
+<img width="32%"
+alt="Screenshot_2026-12-12-21-33-53-368_com ztemeshmanager app" src="https://github.com/user-attachments/assets/0e129d1c-4f79-4b12-983f-5d151088e8e5" />
+<img width="32%"
+alt="Screenshot_2026-12-12-21-34-37-528_com ztemeshmanager app" src="https://github.com/user-attachments/assets/6bddc391-4f11-4fa3-853d-42b27f1daf33" />
+<img width="32%"
+alt="Screenshot_2026-12-12-21-34-16-925_com ztemeshmanager app" src="https://github.com/user-attachments/assets/601c6b7e-f9ef-414e-8e85-bc880a331227" />
+</p>
 
 ### Tools & Router Information
-<img width="1600" height="1250" alt="ZTE-Mesh-Manager-Tools-Showcase" src="https://github.com/user-attachments/assets/c38be85e-ff6f-4087-b131-7c4279009f80" />
-
+<p align="center">
+<img width="48%"
+alt="Screenshot_2026-12-12-21-34-56-287_com ztemeshmanager app" src="https://github.com/user-attachments/assets/3640bdaa-9ee1-46d9-a875-e5d5ccd5e486" />
+<img width="48%"
+alt="Screenshot_2026-12-12-21-35-02-482_com ztemeshmanager app" src="https://github.com/user-attachments/assets/c99044da-201f-4b46-9691-4b8abb405612" />
+</p>
 
 ## Supported Router Profiles
 
@@ -82,7 +98,8 @@ Special thanks to both authors for sharing their work and contributions.
 
 This project is licensed under the PolyForm Noncommercial License 1.0.0.
 You may use, modify and distribute this software for noncommercial purposes, subject to the license terms. Commercial use requires separate permission from the copyright holder.
-See the [LICENSE](LICENSE) file for the full license terms.
+See the [LICENSE](
+LICENSE) file for the full license terms.
 
 ## Repository
 
