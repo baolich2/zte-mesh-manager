@@ -1,18 +1,22 @@
 # ZTE Mesh Manager for Android
-- APK Release: v0.9.8 beta 7
+- APK Release: v0.9.9
 - Latest Published Source Code: v0.8.8
 
 ### Dashboard & Clients
-<img width="1600" height="1803" alt="ZTE-Mesh-Manager-v0 9 7-GitHub-Screenshots-Described" src="https://github.com/user-attachments/assets/b21a40c4-ce66-40d0-b073-5138631eff1c" />
+<img width="1600" height="1250" alt="ZTE-Mesh-Manager-GitHub-Showcase" src="https://github.com/user-attachments/assets/f8119014-18c2-4ec7-aa3d-0d1db4453f9b" />
+
 
 ### Topology & Node Information
-<img width="1600" height="1803" alt="ZTE-Mesh-Manager-v0 9 7-GitHub-Topology-Node-Info" src="https://github.com/user-attachments/assets/c722abe7-db52-4d99-b01b-d2c8d207b7a8" />
+<img width="1600" height="1250" alt="ZTE-Mesh-Manager-Topology-Showcase" src="https://github.com/user-attachments/assets/47f09746-1c0b-441a-82c8-0fda6b72fd67" />
+
 
 ### Local Network
-<img width="1600" height="1803" alt="ZTE-Mesh-Manager-v0 9 7-GitHub-Local-Network" src="https://github.com/user-attachments/assets/98c1c63a-106d-48ff-86bd-c821447f061d" />
+<img width="1600" height="1250" alt="ZTE-Mesh-Manager-Local-Network-Showcase(2)" src="https://github.com/user-attachments/assets/bb9f57cc-667b-49b1-9549-cdeb2dc2e097" />
+
 
 ### Tools & Router Information
-<img width="1600" height="1803" alt="ZTE-Mesh-Manager-v0 9 7-GitHub-Settings" src="https://github.com/user-attachments/assets/a2453440-4ac0-40a4-bfb6-c61300fbdd3b" />
+<img width="1600" height="1250" alt="ZTE-Mesh-Manager-Tools-Showcase" src="https://github.com/user-attachments/assets/c38be85e-ff6f-4087-b131-7c4279009f80" />
+
 
 ## Supported Router Profiles
 
