@@ -1,4 +1,4 @@
-[VI Tiếng Việt](README.md) | [EN English](README_EN.md)
+[Tiếng Việt](README.md) | [English](README_EN.md)
 # ZTE Mesh Manager for Android
 - Phiên bản APK phát hành: v0.9.9
 - Mã nguồn mới nhất đã công bố: v0.8.8
