@@ -4,15 +4,15 @@
 
 ### Dashboard & Clients
 <p align="center">
-<img width="48%" alt="IMG_20261212_213806" src="https://github.com/user-attachments/assets/a86276cf-2a9f-423c-a728-eb7003e5eedc" />
-<img width="48%" alt="IMG_20261212_213907" src="https://github.com/user-attachments/assets/2c6b1457-b2b9-41c6-9c60-8a7c0938f5a2" />
+<img width="49%" alt="IMG_20261212_213806" src="https://github.com/user-attachments/assets/a86276cf-2a9f-423c-a728-eb7003e5eedc" />
+<img width="49%" alt="IMG_20261212_213907" src="https://github.com/user-attachments/assets/2c6b1457-b2b9-41c6-9c60-8a7c0938f5a2" />
 </p>
 
 ### Topology & Node Information
 <p align="center">
-<img width="48%"
+<img width="49%"
 alt="Screenshot_2026-12-12-21-36-37-045_com ztemeshmanager app" src="https://github.com/user-attachments/assets/ff8367cc-2a70-4eb4-b907-c3ce7d91688b" />
-<img width="48%"
+<img width="49%"
 alt="IMG_20261212_213833" src="https://github.com/user-attachments/assets/5e8c5c3c-63f9-4067-bc95-3553b5aa2e94" />
 </p>
 
@@ -28,10 +28,10 @@ alt="Screenshot_2026-12-12-21-34-16-925_com ztemeshmanager app" src="https://git
 
 ### Tools & Router Information
 <p align="center">
-<img width="48%"
+<img width="49%"
 alt="Screenshot_2026-12-12-21-34-56-287_com ztemeshmanager app" src="https://github.com/user-attachments/assets/3640bdaa-9ee1-46d9-a875-e5d5ccd5e486" />
-<img width="48%"
-alt="Screenshot_2026-12-12-21-35-02-482_com ztemeshmanager app" src="https://github.com/user-attachments/assets/c99044da-201f-4b46-9691-4b8abb405612" />
+<img width="49%"
+alt="IMG_20261212_215257" src="https://github.com/user-attachments/assets/32a7c24c-749d-4268-9de7-02b4c4d6ebea" />
 </p>
 
 ## Supported Router Profiles
