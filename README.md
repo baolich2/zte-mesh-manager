@@ -36,24 +36,18 @@ alt="IMG_20261212_215257" src="https://github.com/user-attachments/assets/32a7c2
 
 ## Supported Router Profiles
 
-| Selected profile | Firmware | Default HTTPS address |
-|---|---|---|
-| HV3601P v9.3 | `FPT` | `https://192.168.1.11/` |
-| F6601P | `VT9.3.10P2N7` | `https://192.168.1.1/` |
-| F6600P | `FPT` | `https://192.168.1.1/` |
-| H196A | `Brazil` | `https://192.168.1.1/` |
-| F6201B | `VP9.3.10P6N3` | `https://192.168.1.1/` |
+| Selected profile | Firmware | Default HTTPS address | Default Account Names |
+|---|---|---|---|
+| HV3601P v9.3 | `FPT` | `https://192.168.1.2/` | `admin` |
+| F6601P | `Viettel` | `https://192.168.1.1/` | `admin` |
+| F6600P | `FPT` | `https://192.168.1.1/` | `admin` |
+| H196A | `Brazil` | `https://192.168.1.1/` | `multipro` |
+| F6201B | `FPT` | `https://192.168.1.1/` | `admin` |
 
-## Default Account Names
-
-- H196A: multipro
-- HV3601P V9.3, F6601P, F6201B and F6600P: admin
-
-These are prefilled defaults only; users can edit the username field.
+These are prefilled defaults only, users can edit the username field.
+The default IP address shown is for reference only. It may vary depending on your network configuration and can be changed to match your router's actual IP address. When changing router models, the app automatically updates the address only if the saved address matches the previous model's default IP. Any user-customized address is retained.
 
 Support has been verified only for the tested router and firmware profiles listed above. Compatibility with other firmware revisions of the same router model is not guaranteed.
-
-The default IP address shown is for reference only. It may vary depending on your network configuration and can be changed to match your router's actual IP address. When changing router models, the app automatically updates the address only if the saved address matches the previous model's default IP. Any user-customized address is retained.
 
 ## Features
 
