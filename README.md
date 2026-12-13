@@ -1,6 +1,6 @@
 [Tiếng Việt](https://github.com/baolich2/zte-mesh-manager/blob/main/README.md) | [English](https://github.com/baolich2/zte-mesh-manager/blob/main/README_EN.md)
 # ZTE Mesh Manager for Android
-- Phiên bản APK phát hành: v0.9.9
+- Phiên bản APK phát hành: [v0.9.9](https://github.com/baolich2/zte-mesh-manager/releases/tag/v0.9.9)
 - Mã nguồn mới nhất đã công bố: v0.8.8
 
 ### Tổng quan & Thiết bị
