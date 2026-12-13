@@ -5,34 +5,31 @@
 
 ### Tổng quan & Thiết bị
 <p align="center">
-<img width="49%" alt="IMG_20261212_213806" src="https://github.com/user-attachments/assets/a86276cf-2a9f-423c-a728-eb7003e5eedc" />
-<img width="49%" alt="IMG_20261212_213907" src="https://github.com/user-attachments/assets/2c6b1457-b2b9-41c6-9c60-8a7c0938f5a2" />
+<img width="49%"
+alt="IMG_20261213_223007" src="https://github.com/user-attachments/assets/6109e7ac-7b9c-4802-83f6-856dc7151fb7" />
+<img width="49%"
+alt="IMG_20261213_223158" src="https://github.com/user-attachments/assets/3cbd4f34-c60d-454f-b2ce-50072615ad5c" />
 </p>
 
 ### Sơ đồ kết nối & Thông tin Node
 <p align="center">
 <img width="49%"
-alt="Screenshot_2026-12-12-21-36-37-045_com ztemeshmanager app" src="https://github.com/user-attachments/assets/ff8367cc-2a70-4eb4-b907-c3ce7d91688b" />
+alt="Screenshot_2026-12-13-22-27-07-916_com ztemeshmanager app" src="https://github.com/user-attachments/assets/294dd4ee-2cc9-48c3-bfdc-b93de4749da1" />
 <img width="49%"
-alt="IMG_20261212_213833" src="https://github.com/user-attachments/assets/5e8c5c3c-63f9-4067-bc95-3553b5aa2e94" />
+alt="IMG_20261213_223122" src="https://github.com/user-attachments/assets/45bd37b8-4f3f-42e4-89cc-b23e33450ac6" />
 </p>
 
 ### Mạng nội bộ
 <p align="center">
-<img width="32%"
-alt="Screenshot_2026-12-12-21-33-53-368_com ztemeshmanager app" src="https://github.com/user-attachments/assets/0e129d1c-4f79-4b12-983f-5d151088e8e5" />
-<img width="32%"
-alt="Screenshot_2026-12-12-21-34-37-528_com ztemeshmanager app" src="https://github.com/user-attachments/assets/6bddc391-4f11-4fa3-853d-42b27f1daf33" />
-<img width="32%"
-alt="Screenshot_2026-12-12-21-34-16-925_com ztemeshmanager app" src="https://github.com/user-attachments/assets/601c6b7e-f9ef-414e-8e85-bc880a331227" />
+<img width="32%" alt="Screenshot_2026-12-13-22-28-24-889_com ztemeshmanager app" src="https://github.com/user-attachments/assets/1638dc33-d25b-4254-aa45-8664eeddc839" />
+<img width="32%" alt="Screenshot_2026-12-13-22-28-31-783_com ztemeshmanager app" src="https://github.com/user-attachments/assets/033ef247-f87c-4b46-80c2-105874aafef6" />
+<img width="32%" alt="Screenshot_2026-12-13-22-28-43-135_com ztemeshmanager app" src="https://github.com/user-attachments/assets/747481fa-54ed-4dc7-aab6-ec7c33af8a3f" />
 </p>
 
 ### Công cụ & Thông tin Router
 <p align="center">
-<img width="49%"
-alt="Screenshot_2026-12-12-21-34-56-287_com ztemeshmanager app" src="https://github.com/user-attachments/assets/3640bdaa-9ee1-46d9-a875-e5d5ccd5e486" />
-<img width="49%"
-alt="IMG_20261212_215257" src="https://github.com/user-attachments/assets/32a7c24c-749d-4268-9de7-02b4c4d6ebea" />
+<img width="49%" alt="Screenshot_2026-12-13-22-29-00-749_com ztemeshmanager app" src="https://github.com/user-attachments/assets/2bab3eab-1878-4ce3-afba-391899f4c671" />
+<img width="49%" alt="IMG_20261213_223041" src="https://github.com/user-attachments/assets/a2e8bb53-f5a4-42c8-a8ce-2ff81037da9c" />
 </p>
 
 ## Các loại Router được hỗ trợ
