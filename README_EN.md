@@ -1,5 +1,5 @@
 # ZTE Mesh Manager for Android
-- APK Release: v0.9.9
+- APK Release: [v0.9.9](https://github.com/baolich2/zte-mesh-manager/releases/tag/v0.9.9)
 - Latest Published Source Code: v0.8.8
 
 ### Dashboard & Clients
