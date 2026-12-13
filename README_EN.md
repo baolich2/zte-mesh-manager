@@ -1,3 +1,4 @@
+[Tiếng Việt](https://github.com/baolich2/zte-mesh-manager/blob/main/README.md) | [English](https://github.com/baolich2/zte-mesh-manager/blob/main/README_EN.md)
 # ZTE Mesh Manager for Android
 - APK Release: [v0.9.9](https://github.com/baolich2/zte-mesh-manager/releases/tag/v0.9.9)
 - Latest Published Source Code: v0.8.8
@@ -36,7 +37,7 @@ alt="IMG_20261212_215257" src="https://github.com/user-attachments/assets/32a7c2
 
 ## Supported Router Profiles
 
-| Selected profile | Firmware | Default HTTPS address | Default Account Names |
+| Router Model | Firmware | Default HTTPS address | Default Account |
 |---|---|---|---|
 | HV3601P v9.3 | `FPT` | `https://192.168.1.2/` | `admin` |
 | F6601P | `Viettel` | `https://192.168.1.1/` | `admin` |
@@ -59,7 +60,7 @@ Support has been verified only for the tested router and firmware profiles liste
 - Router Information: Device model, serial number, hardware/software/boot versions, manufacturer, CPU, memory and uptime where available.
 - Router Management: Router connection and session management, data synchronization and supported router reboot actions.
 - Multi-language Support: Vietnamese, English and Simplified Chinese. Common technical terms such as Dashboard, Topology, Mesh, Agent, Node, Backhaul and Link Speed are retained where appropriate.
-- Appearance: Four themes: Light, Dark, Black and Gradient.
+- Appearance: Seven themes: Light, Dark, Black, Gradient, Glass, Cyber Security and Hacker HUD.
 - Automatic Refresh: Configurable refresh interval. New installations default to 360 seconds, while supported saved preferences are retained.
 
 ### Safety
