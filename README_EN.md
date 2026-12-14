@@ -42,7 +42,7 @@ alt="IMG_20261212_215257" src="https://github.com/user-attachments/assets/32a7c2
 | HV3601P v9.3 | `FPT` | `https://192.168.1.2/` | `admin` |
 | F6601P | `Viettel` | `https://192.168.1.1/` | `admin` |
 | F6600P | `FPT` | `https://192.168.1.1/` | `admin` |
-| H196A | `Brazil` | `https://192.168.1.1/` | `multipro` |
+| H196A / HV3601P v9.3 | `Brazil` | `https://192.168.1.1/` | `multipro` |
 | F6201B | `FPT` | `https://192.168.1.1/` | `admin` |
 
 These are prefilled defaults only, users can edit the username field.
