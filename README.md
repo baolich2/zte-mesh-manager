@@ -39,7 +39,7 @@ alt="IMG_20261213_223122" src="https://github.com/user-attachments/assets/45bd37
 | HV3601P v9.3 | `FPT` | `https://192.168.1.2/` | `admin` |
 | F6601P | `Viettel` | `https://192.168.1.1/` | `admin` |
 | F6600P | `FPT` | `https://192.168.1.1/` | `admin` |
-| H196A | `Brazil` | `https://192.168.1.1/` | `multipro` |
+| H196A / HV3601P v9.3 | `Brazil` | `https://192.168.1.1/` | `multipro` |
 | F6201B | `FPT` | `https://192.168.1.1/` | `admin` |
 
 - Đây chỉ là các thông tin mặc định được điền sẵn. Người dùng có thể thay đổi cho phù hợp với địa chỉ IP và tài khoản thực tế của Router.
